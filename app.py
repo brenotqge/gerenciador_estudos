@@ -62,12 +62,7 @@ inicializar_banco()
 
 
 def gerar_semestres_disponiveis():
-    """
-    Gera as opções válidas de semestre: <ano>.1, <ano>.2 e
-    <ano> Férias, para o ano anterior, o atual e o próximo.
-    Resolve o item 3 (não deixar digitar '2026.3' ou qualquer
-    coisa fora do padrão).
-    """
+
     ano_atual = date.today().year
     semestres = []
     for ano in (ano_atual - 1, ano_atual, ano_atual + 1):
@@ -134,7 +129,7 @@ def logout():
     return redirect("/")
 
 
-# ---------- Cadastro (item 1: faltava a rota GET) ----------
+# ---------- Cadastro ----------
 
 @app.route("/cadastro", methods=["GET"])
 def tela_cadastro():
@@ -158,7 +153,7 @@ def cadastro():
     return redirect("/")
 
 
-# ---------- Exclusão da própria conta (item 2) ----------
+# ---------- Exclusão da própria conta ----------
 
 @app.route("/conta/excluir", methods=["POST"])
 def excluir_conta():
@@ -212,8 +207,7 @@ def editar_estudo(cod_est):
     if "matricula" not in session:
         return redirect("/")
 
-    # item 7: se o aluno deixar um campo em branco (ex: mexeu só no
-    # tempo), mantém o valor que já estava salvo em vez de apagar.
+
     estudo_atual = buscar_estudo(cod_est)
 
     cod_cont = request.form.get("cod_cont") or estudo_atual["cod_cont"]
@@ -316,7 +310,7 @@ def feedback():
         return redirect("/")
 
     feedbacks = listar_feedbacks_por_aluno(session["matricula"])
-    # item 9: só as turmas em que o aluno está matriculado
+ 
     turmas = listar_turmas_matriculadas(session["matricula"])
 
     return render_template(
@@ -383,7 +377,7 @@ def avaliacoes():
     if "matricula" not in session:
         return redirect("/")
 
-    # item 8: só disciplinas das turmas em que o aluno está matriculado
+  
     disciplinas = listar_disciplinas_usadas_pelo_aluno(session["matricula"])
     avaliacoes = []
     disciplina_selecionada = None
@@ -433,11 +427,7 @@ def atualizar_dados_historico(cod_turma):
 
 @app.route("/historico/excluir/<int:cod_turma>")
 def excluir_historico(cod_turma):
-    # item 10: não deixa excluir do histórico diretamente. O Historico
-    # agora é criado automaticamente pela trigger quando o aluno
-    # cadastra um Feedback (ver schema.sql) e representa um registro
-    # acadêmico permanente — por isso ele não é removido nem quando o
-    # aluno cancela a matrícula em "Minhas Turmas" (Aluno_Turma).
+  
     if "matricula" not in session:
         return redirect("/")
 
@@ -503,7 +493,7 @@ def remover_turma(cod_turma):
 
 @app.route("/turmas/status/<int:cod_turma>", methods=["POST"])
 def atualizar_status(cod_turma):
-    # item 5: rota que faltava (o formulário já existia no template)
+
     if "matricula" not in session:
         return redirect("/")
 

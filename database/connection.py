@@ -1,6 +1,5 @@
 # CONEXÃO COM POSTGRESQL
-# Mantém a mesma interface usada no projeto SQLite:
-# conectar(), criar_banco(), inserir_dados_teste(), migrar_banco(), inicializar_banco().
+
 
 import os
 
@@ -24,10 +23,7 @@ DB_CONFIG = {
 
 
 def _converter_placeholders(sql):
-    """
-    Converte placeholders SQLite (?) para placeholders psycopg2 (%s),
-    sem alterar pontos de interrogação dentro de strings SQL.
-    """
+    
     resultado = []
     dentro_string = False
     i = 0
@@ -121,10 +117,7 @@ def criar_banco():
 
 
 def inserir_dados_teste():
-    """
-    Insere pelo menos 5 registros em cada tabela, conforme a especificação do projeto.
-    Também insere um arquivo PDF binário simples em Turma.ementa_pdf.
-    """
+
     conexao = conectar()
 
     conexao.executescript("""
@@ -247,10 +240,7 @@ def inserir_dados_teste():
 
 
 def migrar_banco():
-    """
-    Mantida por compatibilidade com o projeto original.
-    No PostgreSQL, o schema.sql já cria a estrutura final.
-    """
+  
     print("Migração PostgreSQL: estrutura controlada pelo schema.sql.")
 
 

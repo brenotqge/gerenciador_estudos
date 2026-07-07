@@ -20,17 +20,7 @@ def listar_turmas():
 
 
 def listar_turmas_matriculadas(matricula):
-    """
-    Só as turmas em que o aluno está matriculado (presentes em
-    Aluno_Turma / "Minhas Turmas"), para restringir o formulário de
-    feedback — o aluno só pode avaliar disciplinas que está cursando.
-
-    Importante: esta função NÃO pode olhar para Historico, porque o
-    Historico só passa a existir depois que o aluno cadastra o
-    Feedback (a trigger no banco cria o registro). Se ela dependesse
-    de Historico, a turma nunca apareceria aqui para o primeiro
-    feedback ser cadastrado.
-    """
+   
     conexao = conectar()
 
     turmas = conexao.execute("""

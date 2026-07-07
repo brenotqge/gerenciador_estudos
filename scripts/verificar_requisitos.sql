@@ -1,5 +1,3 @@
--- scripts/verificar_requisitos.sql
--- Execute no psql conectado ao banco gerenciador_estudos.
 
 SELECT 'Professor' AS tabela, COUNT(*) AS registros FROM Professor
 UNION ALL SELECT 'Disciplina', COUNT(*) FROM Disciplina

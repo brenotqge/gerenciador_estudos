@@ -25,11 +25,7 @@ def listar_historico_por_aluno(matricula):
 
 
 def atualizar_historico(matricula, cod_turma, faltas, mencao):
-    """
-    Atualiza faltas e menção juntas (mesma linha de Historico).
-    Substitui a antiga atualizar_faltas_historico, que só cuidava
-    das faltas.
-    """
+   
     conexao = conectar()
 
     conexao.execute("""
@@ -43,14 +39,7 @@ def atualizar_historico(matricula, cod_turma, faltas, mencao):
 
 
 def turma_esta_em_minhas_turmas(matricula, cod_turma):
-    """
-    Verifica se já existe registro de Historico para esta matrícula
-    e turma. Note que, no modelo atual, 'Minhas Turmas' vive em
-    Aluno_Turma e é independente do Historico: o aluno pode estar
-    matriculado (Aluno_Turma) sem ainda ter Historico, porque o
-    Historico só é criado pela trigger do banco quando o aluno
-    cadastra um Feedback para a turma.
-    """
+ 
     conexao = conectar()
 
     linha = conexao.execute("""

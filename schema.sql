@@ -1,7 +1,3 @@
--- schema.sql
--- Versão PostgreSQL mantendo o modelo do projeto original o mais fiel possível.
--- Não muda a arquitetura da aplicação: apenas adapta o DDL SQLite para PostgreSQL
--- e acrescenta objetos obrigatórios do projeto: VIEW, PROCEDURE, TRIGGER e BYTEA.
 
 DROP VIEW IF EXISTS vw_historico_aluno CASCADE;
 DROP TRIGGER IF EXISTS trg_feedback_cria_historico ON Feedback;
@@ -134,7 +130,7 @@ CREATE TABLE Historico (
     FOREIGN KEY (cod_turma) REFERENCES Turma(cod_turma)
 );
 
--- VIEW obrigatória do projeto.
+-- VIEW 
 CREATE VIEW vw_historico_aluno AS
 SELECT
     Aluno.matricula,
@@ -154,7 +150,7 @@ JOIN Turma ON Historico.cod_turma = Turma.cod_turma
 JOIN Disciplina ON Turma.cod_disc = Disciplina.cod_disc
 JOIN Professor ON Turma.cod_prof = Professor.cod_prof;
 
--- TRIGGER obrigatória do projeto.
+-- TRIGGER 
 CREATE OR REPLACE FUNCTION fn_feedback_cria_historico()
 RETURNS TRIGGER AS $$
 BEGIN
@@ -194,7 +190,7 @@ AFTER INSERT ON Feedback
 FOR EACH ROW
 EXECUTE FUNCTION fn_feedback_cria_historico();
 
--- PROCEDURE obrigatória do projeto.
+-- PROCEDURE
 CREATE OR REPLACE PROCEDURE sp_matricular_aluno_turma(
     p_matricula INTEGER,
     p_cod_turma INTEGER,

@@ -2,14 +2,7 @@ from database.connection import conectar
 
 
 def listar_disciplinas_usadas_pelo_aluno(matricula):
-    """
-    Antes esta função olhava para a tabela Conteudo (só disciplinas
-    em que o aluno tinha cadastrado algum conteúdo). Agora ela usa
-    Aluno_Turma, que é a tabela que representa a matrícula do aluno
-    ("Minhas Turmas") — assim só aparecem disciplinas das turmas em
-    que o aluno está de fato matriculado, sem depender de já existir
-    Historico (que só nasce depois de um Feedback).
-    """
+   
     conexao = conectar()
 
     disciplinas = conexao.execute("""

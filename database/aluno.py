@@ -67,10 +67,7 @@ def excluir_aluno(matricula):
 
 
 def excluir_aluno_cascata(matricula):
-    """
-    Mantém a função existente do projeto, mas agora delega a exclusão
-    para uma PROCEDURE do PostgreSQL.
-    """
+  
     conexao = conectar()
 
     conexao.execute("""

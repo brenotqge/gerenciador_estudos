@@ -61,10 +61,7 @@ def listar_turmas_do_aluno(matricula):
 
 
 def matricular_aluno_turma(matricula, cod_turma, semestre):
-    """
-    Mantém a função existente, mas agora usa a procedure do PostgreSQL.
-    A procedure valida Aluno e Turma antes de inserir em Aluno_Turma.
-    """
+    
     conexao = conectar()
 
     conexao.execute("""
