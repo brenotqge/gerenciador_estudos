@@ -31,7 +31,7 @@ CREATE TABLE Professor (
 
 CREATE TABLE Disciplina (
     cod_disc SERIAL PRIMARY KEY,
-    nome VARCHAR(30) NOT NULL,
+    nome VARCHAR(80) NOT NULL,
     horas INTEGER,
     departamento VARCHAR(30)
 );
