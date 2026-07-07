@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block title %}Feedback - Gerenciador de Estudos{% endblock %}
+{% block active %}feedback{% endblock %}
+
+{% block content %}
+
+<div class="page-hero">
+    <span class="ico">⭐</span>
+    <div>
+        <span class="eyebrow">Sua opinião</span>
+        <h1 style="margin:0;">Feedback das Disciplinas</h1>
+    </div>
+</div>
+
+<div class="form-card">
+    <h3>Novo feedback</h3>
+
+    {% if turmas %}
+    <form action="/feedback/novo" method="POST">
+        <label>Turma</label>
+        <select name="cod_turma" required>
+            {% for turma in turmas %}
+                <option value="{{ turma['cod_turma'] }}">
+                    {{ turma["disciplina"] }} - Prof. {{ turma["professor"] }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label>Dificuldade</label>
+        <select name="dificuldade" required>
+            <option value="1">1 - Muito fácil</option>
+            <option value="2">2 - Fácil</option>
+            <option value="3">3 - Média</option>
+            <option value="4">4 - Difícil</option>
+            <option value="5">5 - Muito difícil</option>
+        </select>
+
+        <label>Nota do professor</label>
+        <select name="nota_prof" required>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+        </select>
+
+        <label>Comentário</label>
+        <textarea name="comentario" rows="4" cols="50"></textarea>
+
+        <button type="submit">Cadastrar feedback</button>
+    </form>
+    {% else %}
+        <div class="empty-state">
+            Você precisa estar matriculado em uma turma para dar feedback.
+            Vá até <a href="/turmas">Minhas Turmas</a> para se matricular.
+        </div>
+    {% endif %}
+</div>
+
+<h3>Feedbacks cadastrados</h3>
+
+{% if feedbacks %}
+    {% for feedback in feedbacks %}
+        <div class="card">
+            <p><strong>Disciplina:</strong> {{ feedback["disciplina"] }}</p>
+            <p><strong>Professor:</strong> {{ feedback["professor"] }}</p>
+            <p><strong>Dificuldade:</strong> {{ feedback["dificuldade"] }}</p>
+            <p><strong>Nota do professor:</strong> {{ feedback["nota_prof"] }}</p>
+            <p><strong>Comentário:</strong> {{ feedback["comentario"] }}</p>
+
+            <details class="update-toggle">
+                <summary>✏️ Atualizar</summary>
+
+                <div class="update-toggle-body">
+                    <form action="/feedback/editar/{{ feedback['cod_feed'] }}" method="POST">
+                        <label>Turma</label>
+                        <select name="cod_turma" required>
+                            {% for turma in turmas %}
+                                <option value="{{ turma['cod_turma'] }}" {% if turma['cod_turma'] == feedback['cod_turma'] %}selected{% endif %}>
+                                    {{ turma["disciplina"] }} - Prof. {{ turma["professor"] }}
+                                </option>
+                            {% endfor %}
+                        </select>
+
+                        <label>Dificuldade</label>
+                        <select name="dificuldade" required>
+                            {% for n in range(1, 6) %}
+                                <option value="{{ n }}" {% if feedback['dificuldade']|string == n|string %}selected{% endif %}>
+                                    {{ n }}{% if n == 1 %} - Muito fácil{% elif n == 5 %} - Muito difícil{% endif %}
+                                </option>
+                            {% endfor %}
+                        </select>
+
+                        <label>Nota do professor</label>
+                        <select name="nota_prof" required>
+                            {% for n in range(1, 6) %}
+                                <option value="{{ n }}" {% if feedback['nota_prof']|string == n|string %}selected{% endif %}>{{ n }}</option>
+                            {% endfor %}
+                        </select>
+
+                        <label>Comentário</label>
+                        <textarea name="comentario" rows="3" cols="50">{{ feedback["comentario"] }}</textarea>
+
+                        <button type="submit" class="btn-secondary">Salvar alterações</button>
+                    </form>
+                </div>
+            </details>
+
+            <div class="card-actions">
+                <a href="/feedback/excluir/{{ feedback['cod_feed'] }}" class="btn-danger">Excluir feedback</a>
+            </div>
+        </div>
+    {% endfor %}
+{% else %}
+    <div class="empty-state">Nenhum feedback cadastrado ainda.</div>
+{% endif %}
+{% endblock %}

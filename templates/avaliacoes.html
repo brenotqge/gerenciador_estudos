@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Avaliações - Gerenciador de Estudos{% endblock %}
+{% block active %}avaliacoes{% endblock %}
+
+{% block content %}
+
+<div class="page-hero">
+    <span class="ico">📝</span>
+    <div>
+        <span class="eyebrow">Provas e trabalhos</span>
+        <h1 style="margin:0;">Avaliações</h1>
+    </div>
+</div>
+
+<div class="form-card">
+    <form action="/avaliacoes" method="POST" class="inline-form">
+        <div>
+            <label>Selecione a disciplina</label>
+            <select name="cod_disc" required>
+                {% for disciplina in disciplinas %}
+                    <option value="{{ disciplina['cod_disc'] }}"
+                        {% if disciplina_selecionada and disciplina_selecionada|int == disciplina['cod_disc'] %}selected{% endif %}>
+                        {{ disciplina["nome"] }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+        <button type="submit">Buscar avaliações</button>
+    </form>
+</div>
+
+{% if disciplina_selecionada %}
+    <h3>Avaliações encontradas</h3>
+
+    {% if avaliacoes %}
+        {% for avaliacao in avaliacoes %}
+            <div class="card">
+                <p><strong>Disciplina:</strong> {{ avaliacao["disciplina"] }}</p>
+                <p><strong>Professor:</strong> {{ avaliacao["professor"] }}</p>
+                <p><strong>Título:</strong> {{ avaliacao["titulo"] }}</p>
+                <p><strong>Tipo:</strong> {{ avaliacao["tipo"] }}</p>
+                <p><strong>Data:</strong> {{ avaliacao["data"] }}</p>
+                <p><strong>Peso:</strong> {{ avaliacao["peso"] }}</p>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="empty-state">Não há avaliações cadastradas para esta disciplina.</div>
+    {% endif %}
+{% else %}
+    <div class="empty-state">Selecione uma disciplina para visualizar as avaliações.</div>
+{% endif %}
+{% endblock %}

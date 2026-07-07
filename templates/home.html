@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Gerenciador de Estudos{% endblock %}
+{% block active %}home{% endblock %}
+
+{% block content %}
+    <span class="eyebrow">Painel</span>
+    <h1>Olá, {{ aluno["nome"] }} 👋</h1>
+    <p style="color: var(--muted);">Use os atalhos abaixo para acompanhar seus estudos.</p>
+
+    <div class="stat-grid">
+        <a class="card-box accent-turmas" href="/turmas">
+            <span class="ico">🎓</span>
+            <h3>Turmas</h3>
+            <p>Ver minhas matrículas</p>
+        </a>
+
+        <a class="card-box accent-conteudos" href="/conteudos">
+            <span class="ico">📚</span>
+            <h3>Conteúdos</h3>
+            <p>Materiais das disciplinas</p>
+        </a>
+
+        <a class="card-box accent-estudos" href="/estudos">
+            <span class="ico">✏️</span>
+            <h3>Estudos</h3>
+            <p>Meu progresso</p>
+        </a>
+
+        <a class="card-box accent-avaliacoes" href="/avaliacoes">
+            <span class="ico">📝</span>
+            <h3>Avaliações</h3>
+            <p>Provas e trabalhos</p>
+        </a>
+
+        <a class="card-box accent-feedback" href="/feedback">
+            <span class="ico">⭐</span>
+            <h3>Feedback</h3>
+            <p>Avalie suas disciplinas</p>
+        </a>
+
+        <a class="card-box accent-historico" href="/historico">
+            <span class="ico">📜</span>
+            <h3>Histórico</h3>
+            <p>Sua trajetória acadêmica</p>
+        </a>
+    </div>
+
+    <div class="danger-zone">
+        <h3>⚠️ Excluir minha conta</h3>
+        <p>
+            Isso apaga permanentemente seu cadastro e todos os dados
+            vinculados a ele (turmas, conteúdos, estudos, feedbacks e
+            histórico). Essa ação não pode ser desfeita.
+        </p>
+        <form action="/conta/excluir" method="POST"
+              onsubmit="return confirm('Tem certeza que deseja excluir sua conta e todos os seus dados? Essa ação não pode ser desfeita.');">
+            <button type="submit">Excluir meu perfil</button>
+        </form>
+    </div>
+{% endblock %}

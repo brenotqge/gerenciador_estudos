@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+
+{% block title %}Minhas Turmas - Gerenciador de Estudos{% endblock %}
+{% block active %}turmas{% endblock %}
+
+{% block content %}
+
+<div class="page-hero">
+    <span class="ico">🎓</span>
+    <div>
+        <span class="eyebrow">Matrículas</span>
+        <h1 style="margin:0;">Minhas Turmas</h1>
+    </div>
+</div>
+
+<div class="form-card">
+    <h3>Matricular em uma turma</h3>
+    <p style="color: var(--muted); font-size: 0.85rem; margin-top: -0.5rem;">
+        As turmas abaixo vêm do catálogo cadastrado (disciplina, professor, sala e
+        horário), do mesmo jeito que apareceriam na listagem pública de turmas da UnB.
+    </p>
+
+    <form action="/turmas/matricular" method="POST">
+
+        <label>Turma</label>
+
+        <select name="cod_turma" required>
+            {% for turma in turmas_disponiveis %}
+                <option value="{{ turma['cod_turma'] }}">
+                    {{ turma["disciplina"] }} — Prof. {{ turma["professor"] }} — {{ turma["horario"] }} — Sala {{ turma["sala"] }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label>Semestre</label>
+
+        <select name="semestre" required>
+            {% for s in semestres %}
+                <option value="{{ s }}" {% if s == semestre_padrao %}selected{% endif %}>{{ s }}</option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Matricular</button>
+
+    </form>
+</div>
+
+<h3>Turmas em que estou matriculado</h3>
+
+{% if minhas_turmas %}
+
+    {% for turma in minhas_turmas %}
+
+        <div class="card">
+
+            <div class="card-actions" style="border-top: none; padding-top: 0; margin-top: 0; align-items: flex-start;">
+                <div>
+                    <p><strong>Disciplina:</strong> {{ turma["disciplina"] }}</p>
+                    <p><strong>Professor:</strong> {{ turma["professor"] }}</p>
+                    <p><strong>Horário:</strong> {{ turma["horario"] }}</p>
+                    <p><strong>Sala:</strong> {{ turma["sala"] }}</p>
+                    <p><strong>Semestre:</strong> {{ turma["semestre"] }}</p>
+                </div>
+                <span class="badge
+                    {% if turma['status'] == 'Concluída' or turma['status'] == 'Aprovado' %}badge-success
+                    {% elif turma['status'] == 'Trancada' %}badge-warning
+                    {% elif turma['status'] == 'Reprovado' %}badge-danger
+                    {% else %}badge-neutral{% endif %}">
+                    {{ turma["status"] }}
+                </span>
+            </div>
+
+            {% if turma["tem_historico"] %}
+                <form action="/turmas/status/{{ turma['cod_turma'] }}" method="POST" class="inline-form">
+                    <div>
+                        <label>Atualizar status da turma</label>
+                        <select name="status">
+                            <option value="Cursando" {% if turma['status'] == 'Cursando' %}selected{% endif %}>Cursando</option>
+                            <option value="Concluída" {% if turma['status'] == 'Concluída' %}selected{% endif %}>Concluída</option>
+                            <option value="Trancada" {% if turma['status'] == 'Trancada' %}selected{% endif %}>Trancada</option>
+                            <option value="Aprovado" {% if turma['status'] == 'Aprovado' %}selected{% endif %}>Aprovado</option>
+                            <option value="Reprovado" {% if turma['status'] == 'Reprovado' %}selected{% endif %}>Reprovado</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-secondary">Salvar status</button>
+                </form>
+            {% else %}
+                <p class="info-box">
+                    Esta turma ainda não está no Histórico. O registro será criado
+                    automaticamente pela trigger quando você cadastrar um feedback.
+                </p>
+            {% endif %}
+
+            <hr>
+
+            <h4 style="margin-bottom: 0.75rem; color: #241B4A; text-transform: none; letter-spacing: 0; font-size: 1rem;">Ementa da disciplina (PDF)</h4>
+
+            <form action="/turmas/ementa/{{ turma['cod_turma'] }}" method="POST" enctype="multipart/form-data" class="inline-form">
+                <input type="file" name="ementa" accept=".pdf" required style="margin-bottom: 0;">
+                <button type="submit" class="btn-secondary">Enviar Ementa</button>
+            </form>
+
+            <p style="margin-top: 0.75rem;">
+                {% if turma["ementa_nome"] %}
+                    <a href="/turmas/ementa/{{ turma['cod_turma'] }}">📄 {{ turma["ementa_nome"] }}</a>
+
+                    <form action="/turmas/ementa/excluir/{{ turma['cod_turma'] }}"
+                          method="POST"
+                          style="display:inline; margin-left: 1rem;"
+                          onsubmit="return confirm('Deseja apagar a ementa desta turma?');">
+                        <button type="submit" class="btn-danger">Apagar ementa</button>
+                    </form>
+                {% else %}
+                    <em style="color: var(--muted);">Nenhuma ementa cadastrada.</em>
+                {% endif %}
+            </p>
+
+            <div class="card-actions">
+                <a href="/turmas/remover/{{ turma['cod_turma'] }}"
+                   class="btn-danger"
+                   onclick="return confirm('Remover sua matrícula nesta turma? Isso não apaga nenhum feedback ou registro já existente no seu Histórico.');">
+                    Remover matrícula
+                </a>
+            </div>
+
+        </div>
+
+    {% endfor %}
+
+{% else %}
+
+    <div class="empty-state">Você ainda não está matriculado em nenhuma turma.</div>
+
+{% endif %}
+
+{% endblock %}

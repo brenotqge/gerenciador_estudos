@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Histórico - Gerenciador de Estudos{% endblock %}
+{% block active %}historico{% endblock %}
+
+{% block content %}
+    <div class="page-hero">
+        <span class="ico">📜</span>
+        <div>
+            <span class="eyebrow">Trajetória acadêmica</span>
+            <h1 style="margin:0;">Meu Histórico</h1>
+        </div>
+    </div>
+
+    {% if erro %}
+        <p class="error-text" style="margin-bottom: 1.5rem;">{{ erro }}</p>
+    {% endif %}
+
+    {% if historico %}
+        {% for item in historico %}
+            <div class="card">
+
+                <div class="card-actions" style="border-top: none; padding-top: 0; margin-top: 0; align-items: flex-start;">
+                    <div>
+                        <p><strong>Semestre:</strong> {{ item["semestre"] }}</p>
+                        <p><strong>Disciplina:</strong> {{ item["disciplina"] }}</p>
+                        <p><strong>Professor:</strong> {{ item["professor"] }}</p>
+                        <p><strong>Turma:</strong> {{ item["cod_turma"] }}</p>
+                        <p><strong>Horário:</strong> {{ item["horario"] }}</p>
+                        <p><strong>Sala:</strong> {{ item["sala"] }}</p>
+                        <p><strong>Faltas:</strong> {{ item["faltas"] }}</p>
+                    </div>
+                    <div style="display:flex; flex-direction:column; align-items:flex-end; gap:0.4rem;">
+                        <span class="badge
+                            {% if item['status'] == 'Aprovado' or item['status'] == 'Concluída' %}badge-success
+                            {% elif item['status'] == 'Trancada' %}badge-warning
+                            {% elif item['status'] == 'Reprovado' %}badge-danger
+                            {% else %}badge-neutral{% endif %}">
+                            {{ item["status"] }}
+                        </span>
+                        {% if item["mencao"] %}
+                            <span class="badge badge-mencao">Menção: {{ item["mencao"] }}</span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <form action="/historico/atualizar/{{ item['cod_turma'] }}" method="POST" class="inline-form">
+                    <div>
+                        <label>Faltas</label>
+                        <input type="number" name="faltas" min="0" value="{{ item['faltas'] }}">
+                    </div>
+                    <div>
+                        <label>Menção</label>
+                        <select name="mencao">
+                            <option value="" {% if not item['mencao'] %}selected{% endif %}>—</option>
+                            {% for m in ["SS", "MS", "MM", "MI", "II", "SR"] %}
+                                <option value="{{ m }}" {% if item['mencao'] == m %}selected{% endif %}>{{ m }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-secondary">Salvar</button>
+                </form>
+
+                <div class="card-actions">
+                    <a href="/historico/excluir/{{ item['cod_turma'] }}" class="btn-danger">
+                        Excluir do histórico
+                    </a>
+                </div>
+
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="empty-state">Nenhum registro encontrado no histórico.</div>
+    {% endif %}
+{% endblock %}

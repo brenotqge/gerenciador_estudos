@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Alunos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="auth-visual" style="padding: 2rem 2.5rem;">
+        <div class="brand">🎓 Cadastro de Alunos</div>
+        <p>Área administrativa do Gerenciador de Estudos.</p>
+    </div>
+
+    <main style="max-width: 720px; margin: 0 auto; padding: 2rem 1.5rem 4rem;">
+        <div class="form-card">
+            <h3>Novo aluno</h3>
+            <form action="/alunos/novo" method="POST">
+                <label>Matrícula</label>
+                <input type="number" name="matricula" required>
+
+                <label>Nome</label>
+                <input type="text" name="nome" required>
+
+                <label>Senha</label>
+                <input type="password" name="senha">
+
+                <button type="submit">Cadastrar</button>
+            </form>
+        </div>
+
+        <h3>Alunos cadastrados</h3>
+
+        {% if alunos %}
+            <ul class="simple-list">
+                {% for aluno in alunos %}
+                    <li style="display:flex; align-items:center; justify-content:space-between; gap: 0.75rem;">
+                        <span><strong>{{ aluno["matricula"] }}</strong> — {{ aluno["nome"] }}</span>
+                        <a href="/alunos/excluir/{{ aluno['matricula'] }}"
+                           class="btn-danger"
+                           onclick="return confirm('Excluir o aluno {{ aluno['nome'] }} e todos os dados vinculados (turmas, conteúdos, estudos, feedbacks, histórico)? Essa ação não pode ser desfeita.');">
+                            Excluir
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <div class="empty-state">Nenhum aluno cadastrado ainda.</div>
+        {% endif %}
+    </main>
+</body>
+</html>

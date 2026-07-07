@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Criar conta - Gerenciador de Estudos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="auth-shell">
+
+        <div class="auth-visual">
+            <div class="brand">📚 +Estudos</div>
+            <p>Crie sua conta gratuita e comece a organizar suas turmas, conteúdos e cronograma de estudos hoje mesmo.</p>
+        </div>
+
+        <div class="auth-form-side">
+            <div class="auth-card">
+                <h2>Criar conta</h2>
+                <p class="auth-sub">Leva menos de um minuto.</p>
+
+                <form action="/cadastro" method="POST">
+                    <label>Matrícula</label>
+                    <input type="number" name="matricula" required>
+
+                    <label>Nome</label>
+                    <input type="text" name="nome" required>
+
+                    <label>Senha</label>
+                    <input type="password" name="senha" required>
+
+                    <button type="submit" style="width: 100%; justify-content: center;">Cadastrar</button>
+                </form>
+
+                {% if erro %}
+                    <p class="error-text" style="margin-top: 1rem;">{{ erro }}</p>
+                {% endif %}
+
+                <p class="auth-switch">
+                    Já tem conta? <a href="/">Entrar</a>
+                </p>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>

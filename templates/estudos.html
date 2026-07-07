@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}Meus Estudos - Gerenciador de Estudos{% endblock %}
+{% block active %}estudos{% endblock %}
+
+{% block content %}
+
+<div class="page-hero">
+    <span class="ico">✏️</span>
+    <div>
+        <span class="eyebrow">Acompanhamento</span>
+        <h1 style="margin:0;">Meus Estudos</h1>
+    </div>
+</div>
+
+<div class="form-card">
+    <h3>Novo estudo</h3>
+
+    <form action="/estudos/novo" method="POST">
+        <label>Conteúdo</label>
+        <select name="cod_cont" required>
+            {% for conteudo in conteudos %}
+                <option value="{{ conteudo['cod_cont'] }}">
+                    {{ conteudo["disciplina"] }} - {{ conteudo["titulo"] }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label>Status</label>
+        <select name="status">
+            <option value="Pendente">Pendente</option>
+            <option value="Andamento">Em andamento</option>
+            <option value="Concluido">Concluído</option>
+        </select>
+
+        <label>Data</label>
+        <input type="date" name="data">
+
+        <label>Tempo estudado em minutos</label>
+        <input type="number" name="tempo" min="0">
+
+        <button type="submit">Cadastrar estudo</button>
+    </form>
+</div>
+
+<h3>Estudos cadastrados</h3>
+
+{% if estudos %}
+    {% for estudo in estudos %}
+        <div class="card">
+
+            <div class="card-actions" style="border-top: none; padding-top: 0; margin-top: 0; align-items: flex-start;">
+                <div>
+                    <p><strong>Disciplina:</strong> {{ estudo["disciplina"] }}</p>
+                    <p><strong>Conteúdo:</strong> {{ estudo["conteudo"] }}</p>
+                    <p><strong>Data:</strong> {{ estudo["data"] }}</p>
+                    <p><strong>Tempo:</strong> {{ estudo["tempo"] }} minutos</p>
+                </div>
+                <span class="badge
+                    {% if estudo['status'] == 'Concluido' %}badge-success
+                    {% elif estudo['status'] == 'Andamento' %}badge-warning
+                    {% else %}badge-neutral{% endif %}">
+                    {{ estudo["status"] }}
+                </span>
+            </div>
+
+            <details class="update-toggle">
+                <summary>✏️ Atualizar</summary>
+
+                <div class="update-toggle-body">
+                    <p class="info-box">
+                        Deixe um campo como está se não quiser alterá-lo — o valor
+                        atual é mantido automaticamente.
+                    </p>
+
+                    <form action="/estudos/editar/{{ estudo['cod_est'] }}" method="POST">
+                        <label>Conteúdo</label>
+                        <select name="cod_cont">
+                            {% for conteudo in conteudos %}
+                                <option value="{{ conteudo['cod_cont'] }}" {% if conteudo['cod_cont'] == estudo['cod_cont'] %}selected{% endif %}>
+                                    {{ conteudo["disciplina"] }} - {{ conteudo["titulo"] }}
+                                </option>
+                            {% endfor %}
+                        </select>
+
+                        <label>Status</label>
+                        <select name="status">
+                            <option value="Pendente" {% if estudo['status'] == 'Pendente' %}selected{% endif %}>Pendente</option>
+                            <option value="Andamento" {% if estudo['status'] == 'Andamento' %}selected{% endif %}>Em andamento</option>
+                            <option value="Concluido" {% if estudo['status'] == 'Concluido' %}selected{% endif %}>Concluído</option>
+                        </select>
+
+                        <label>Data</label>
+                        <input type="date" name="data" value="{{ estudo['data'] }}">
+
+                        <label>Tempo (minutos)</label>
+                        <input type="number" name="tempo" min="0" value="{{ estudo['tempo'] }}">
+
+                        <button type="submit" class="btn-secondary">Salvar alterações</button>
+                    </form>
+                </div>
+            </details>
+
+            <div class="card-actions">
+                <a href="/estudos/excluir/{{ estudo['cod_est'] }}" class="btn-danger">Excluir estudo</a>
+            </div>
+
+        </div>
+    {% endfor %}
+{% else %}
+    <div class="empty-state">Nenhum estudo cadastrado ainda.</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Entrar - Gerenciador de Estudos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="auth-shell">
+
+        <div class="auth-visual">
+            <div class="brand">📚 +Estudos</div>
+            <p>Organize suas turmas, conteúdos, estudos e avaliações em um só lugar. Acompanhe seu progresso e nunca mais perca um prazo.</p>
+        </div>
+
+        <div class="auth-form-side">
+            <div class="auth-card">
+                <h2>Bem-vindo(a) de volta</h2>
+                <p class="auth-sub">Entre com sua matrícula e senha para continuar.</p>
+
+                <form action="/login" method="POST">
+                    <label>Matrícula</label>
+                    <input type="number" name="matricula" required>
+
+                    <label>Senha</label>
+                    <input type="password" name="senha" required>
+
+                    <button type="submit" style="width: 100%; justify-content: center;">Entrar</button>
+                </form>
+
+                {% if erro %}
+                    <p class="error-text" style="margin-top: 1rem;">{{ erro }}</p>
+                {% endif %}
+
+                <p class="auth-switch">
+                    Ainda não tem conta? <a href="/cadastro">Cadastre-se</a>
+                </p>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>

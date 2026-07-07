@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block title %}Conteúdos - Gerenciador de Estudos{% endblock %}
+{% block active %}conteudos{% endblock %}
+
+{% block content %}
+
+<div class="page-hero">
+    <span class="ico">📚</span>
+    <div>
+        <span class="eyebrow">Material de estudo</span>
+        <h1 style="margin:0;">Conteúdos</h1>
+    </div>
+</div>
+
+{% if erro %}
+    <p class="error-text" style="margin-bottom: 1.5rem;">{{ erro }}</p>
+{% endif %}
+
+<div class="form-card">
+    <h3>Novo conteúdo</h3>
+
+    <form action="/conteudos/novo" method="POST">
+
+        <label>Turma</label>
+
+        <select name="cod_turma" required>
+            {% for turma in turmas %}
+                <option value="{{ turma['cod_turma'] }}">
+                    {{ turma["disciplina"] }} — Prof. {{ turma["professor"] }} — {{ turma["horario"] }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label>Título</label>
+
+        <input type="text" name="titulo" required>
+
+        <label>Descrição</label>
+
+        <textarea name="descricao" rows="4" cols="50"></textarea>
+
+        <button type="submit">Cadastrar conteúdo</button>
+
+    </form>
+</div>
+
+<h3>Conteúdos cadastrados</h3>
+
+{% if conteudos %}
+
+    {% for conteudo in conteudos %}
+
+        <div class="card">
+
+            <p><strong>Disciplina:</strong> {{ conteudo["disciplina"] }}</p>
+            <p><strong>Professor:</strong> {{ conteudo["professor"] }}</p>
+            <p><strong>Horário:</strong> {{ conteudo["horario"] }}</p>
+            <p><strong>Título:</strong> {{ conteudo["titulo"] }}</p>
+            <p><strong>Descrição:</strong> {{ conteudo["descricao"] }}</p>
+
+            <details class="update-toggle">
+                <summary>✏️ Atualizar</summary>
+
+                <div class="update-toggle-body">
+                    <form action="/conteudos/editar/{{ conteudo['cod_cont'] }}" method="POST">
+
+                        <label>Turma</label>
+
+                        <select name="cod_turma" required>
+                            {% for turma in turmas %}
+                                <option value="{{ turma['cod_turma'] }}" {% if turma['cod_turma'] == conteudo['cod_turma'] %}selected{% endif %}>
+                                    {{ turma["disciplina"] }} — Prof. {{ turma["professor"] }} — {{ turma["horario"] }}
+                                </option>
+                            {% endfor %}
+                        </select>
+
+                        <label>Título</label>
+
+                        <input type="text" name="titulo" value="{{ conteudo['titulo'] }}" required>
+
+                        <label>Descrição</label>
+
+                        <textarea name="descricao" rows="3" cols="50">{{ conteudo["descricao"] }}</textarea>
+
+                        <button type="submit" class="btn-secondary">Salvar alterações</button>
+
+                    </form>
+                </div>
+            </details>
+
+            <div class="card-actions">
+                <a href="/conteudos/excluir/{{ conteudo['cod_cont'] }}"
+                   class="btn-danger"
+                   onclick="return confirm('Deseja excluir este conteúdo? Se houver estudos vinculados, o sistema não permitirá a exclusão.');">
+                    Excluir conteúdo
+                </a>
+            </div>
+
+        </div>
+
+    {% endfor %}
+
+{% else %}
+
+    <div class="empty-state">Você ainda não cadastrou nenhum conteúdo.</div>
+
+{% endif %}
+
+{% endblock %}

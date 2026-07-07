@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Gerenciador de Estudos{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<!-- {% block active %}home{% endblock %} -->
+<body class="page-{{ self.active() }}">
+
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div class="brand">📚 +Estudos</div>
+
+            <a class="nav-link {% if self.active() == 'home' %}active{% endif %}" href="/home"><span class="ico">🏠</span> Home</a>
+            <a class="nav-link {% if self.active() == 'turmas' %}active{% endif %}" href="/turmas"><span class="ico">🎓</span> Minhas Turmas</a>
+            <a class="nav-link {% if self.active() == 'conteudos' %}active{% endif %}" href="/conteudos"><span class="ico">📚</span> Conteúdos</a>
+            <a class="nav-link {% if self.active() == 'estudos' %}active{% endif %}" href="/estudos"><span class="ico">✏️</span> Meus Estudos</a>
+            <a class="nav-link {% if self.active() == 'avaliacoes' %}active{% endif %}" href="/avaliacoes"><span class="ico">📝</span> Avaliações</a>
+            <a class="nav-link {% if self.active() == 'feedback' %}active{% endif %}" href="/feedback"><span class="ico">⭐</span> Feedback</a>
+            <a class="nav-link {% if self.active() == 'historico' %}active{% endif %}" href="/historico"><span class="ico">📜</span> Histórico</a>
+
+            <div class="nav-spacer"></div>
+
+            <a class="nav-link logout" href="/logout"><span class="ico">🚪</span> Sair</a>
+        </aside>
+
+        <div class="main">
+            {% block content %}
+            {% endblock %}
+        </div>
+    </div>
+</body>
+</html>
